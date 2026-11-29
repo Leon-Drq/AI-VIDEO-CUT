@@ -17,7 +17,7 @@
       "display_name": "fincut",
       "path": "skills/fincut",
       "entrypoint": "skills/fincut/SKILL.md",
-      "description": "财经竖屏口播精剪。按关键词编排全屏实拍、原始披露和数字演示，复核素材密度、证据可读性和动作裁切，按需加同步圆窗，可按要求做五轮对照。",
+      "description": "财经竖屏口播精剪。逐句核对全屏实拍、披露原页和演示与口播动作及条件的对应关系，复核配画密度、证据可读性和动作裁切，按需加同步圆窗，可按要求做五轮对照。",
       "invoke": "$fincut"
     },
     {
