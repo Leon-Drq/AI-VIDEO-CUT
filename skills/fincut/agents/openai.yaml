@@ -1,4 +1,4 @@
 interface:
   display_name: "fincut"
-  short_description: "财经竖屏口播精剪，搭配真实素材、文书特写、同步人像与金色大数字"
-  default_prompt: "用 $fincut 把这段口播剪成财经竖屏成片，按口播找实拍和原始资料，完成字幕、混音和导出。"
+  short_description: "财经口播按关键词切全屏实拍、披露原页与机制演示，保留原声"
+  default_prompt: "用 $fincut 把这段口播剪成财经竖屏成片，优先全屏实拍和原始资料，按关键词提高配画密度，完成字幕、混音和成片核验。"

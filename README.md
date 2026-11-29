@@ -7,7 +7,7 @@
 | 技能 | 用途 | 入口 |
 | --- | --- | --- |
 | **weizicut** · `$weizicut` | 薇子姐式单人口播。逐句配真实证据，真人贴纸、同步圆窗、暗色流动网格与材质音效。包含本地转写、抠像、精剪、渲染与成片检查工具 | [SKILL.md](skills/weizicut/SKILL.md) |
-| **fincut** · `$fincut` | 中文财经竖屏口播精剪。按台词选实拍和原始披露，文件特写配同步圆形人像，日期与金额用金橙色无描边大字 | [SKILL.md](skills/fincut/SKILL.md) |
+| **fincut** · `$fincut` | 中文财经竖屏口播精剪。实拍、披露原页与机制演示优先全屏，跟随关键词提高配画密度，按需加同步圆窗，保留金橙无描边数字 | [SKILL.md](skills/fincut/SKILL.md) |
 | **SoloLoopCut** · `$sololoopcut` | 活动、社群与访谈精剪：橙白大字、衬线身份字、章节进度、原版 Logo、现场原声与原创配乐，含 HDR 转色与单次视频有损输出 | [SKILL.md](skills/sololoopcut/SKILL.md) |
 | **DrqCut** · `$drqcut` | 从口播原片到正式 MP4 和字幕。按台词安排[B-roll 密度](skills/drqcut/references/evidence-motion.md#b-roll-与素材密度)，让[每项工具的操作和结果入画](skills/drqcut/references/evidence-motion.md#工具合集怎样换画面)。精修气口，[同步真人圆窗](skills/drqcut/references/presenter-typography.md#圆形口播窗的取景)保留肩颈，配合人后大字、姜黄高亮及[肖像与原帖](skills/drqcut/references/evidence-motion.md#发言人的肖像与原帖) | [SKILL.md](skills/drqcut/SKILL.md) |
 | `qshu-video-edit` · Q叔口播视频剪辑 | 基于已确认的冷科长式方法：前3秒案例与真人同屏、无底框粗白大字和人物遮挡、大幅完整案例、姜黄色高亮、自然背景，保留原声与已确认速度 | [SKILL.md](skills/qshu-video-edit/SKILL.md) |
