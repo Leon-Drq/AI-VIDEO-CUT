@@ -16,7 +16,7 @@
 
 机器可读索引见 [catalog.json](catalog.json)。
 
-DrqCut 的[真人背景标题](skills/drqcut/references/presenter-typography.md#背景大字从上落入)用特粗白字，按可见笔画居中，从上沿落定在人物身后。[全屏动态配画](skills/drqcut/references/evidence-motion.md#全屏配画与关键词打字)让实物和动作铺满画面，型号与关键数字随口播打出，清理重复小字。[概念动画](skills/drqcut/references/evidence-motion.md#概念动画按词落点)用可识别对象的状态变化解释台词。
+DrqCut 的[真人背景标题](skills/drqcut/references/presenter-typography.md#背景大字从上落入)用特粗白字，按可见笔画居中，从上沿落定在人物身后。[全屏动态配画](skills/drqcut/references/evidence-motion.md#全屏配画与关键词打字)让实物和动作铺满画面，型号与关键数字随口播打出，清理重复小字。[概念动画](skills/drqcut/references/evidence-motion.md#概念动画按词落点)用可识别对象的状态变化解释台词。[新闻现场和片尾配画](skills/drqcut/references/evidence-motion.md#新闻现场和片尾配画)说明如何核对实拍来源、补足收尾动作，并用实拍和同步小窗处理数字人循环接缝。
 
 ## 使用
 
