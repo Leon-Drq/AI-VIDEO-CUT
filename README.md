@@ -9,7 +9,7 @@
 | **weizicut** · `$weizicut` | 薇子姐式单人口播。逐句配真实证据，真人贴纸、同步圆窗、暗色流动网格与材质音效。包含本地转写、抠像、精剪、渲染与成片检查工具 | [SKILL.md](skills/weizicut/SKILL.md) |
 | **fincut** · `$fincut` | 中文财经竖屏口播精剪。真人睁眼开场，按台词编排全屏实拍、漫画与披露原页，同一动作连续呈现，核对票数与署名，最终 MP4 按正常速度完整实播 | [SKILL.md](skills/fincut/SKILL.md) |
 | **SoloLoopCut** · `$sololoopcut` | 活动、社群与访谈精剪：橙白大字、衬线身份字、章节进度、原版 Logo、现场原声与原创配乐，含 HDR 转色与单次视频有损输出 | [SKILL.md](skills/sololoopcut/SKILL.md) |
-| **DrqCut** · `$drqcut` | 从中文口播原片到正式 MP4 和字幕。精修气口和[专名连读](skills/drqcut/references/production.md#专名连读)，按动作配实拍，以[全屏铺纸与拟音](skills/drqcut/references/evidence-motion.md#原文全屏铺纸)展现文章原句。配合[完整作者肖像](skills/drqcut/references/presenter-typography.md#作者肖像的取景与移位)、同步真人圆窗与人后大字 | [SKILL.md](skills/drqcut/SKILL.md) |
+| **DrqCut** · `$drqcut` | 从中文口播原片到正式 MP4 和字幕。精修气口和[专名连读](skills/drqcut/references/production.md#专名连读)，按动作配实拍，从文章缩略图追到[游戏和产品的清晰实录](skills/drqcut/references/evidence-motion.md#从文章缩略图找到清晰实录)，以[全屏铺纸与拟音](skills/drqcut/references/evidence-motion.md#原文全屏铺纸)展现文章原句。配合[完整作者肖像](skills/drqcut/references/presenter-typography.md#作者肖像的取景与移位)、同步真人圆窗与人后大字 | [SKILL.md](skills/drqcut/SKILL.md) |
 | `qshu-video-edit` · Q叔口播视频剪辑 | 基于已确认的冷科长式方法：前3秒案例与真人同屏、无底框粗白大字和人物遮挡、大幅完整案例、姜黄色高亮、自然背景，保留原声与已确认速度 | [SKILL.md](skills/qshu-video-edit/SKILL.md) |
 | `lengke-broll` | 冷科长式语义 B-roll 精剪：拆解参考，按口播推进对象、证据和关系；强化前3秒、真实案例及分层动效，保留已确认风格、真人原声与字幕 | [SKILL.md](skills/lengke-broll/SKILL.md) |
 | `behind-person-titles` | 人物背后大字精剪：连续抠像、原始人物遮挡粗白巨字、轻量圆角字幕与连贯口播 | [SKILL.md](skills/behind-person-titles/SKILL.md) |
