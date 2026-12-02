@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 import cv2
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 from lock_cut import probe
 from visuals import SIZE, WHITE, GOLD, LANCZOS, backdrop, crop_fraction, draw_host, ease, mount
 
@@ -79,6 +79,17 @@ def fit_font(path, text, initial, width):
     return f
 
 
+@lru_cache(maxsize=48)
+def caption_shadow(line, font_path, size):
+    f = font(font_path, size)
+    left, top, right, bottom = f.getbbox(line)
+    pad = 24
+    mask = Image.new("L", (right-left+2*pad, bottom-top+2*pad))
+    ImageDraw.Draw(mask).text((pad-left, pad-top), line, font=f, fill=195,
+                              stroke_width=5, stroke_fill=195)
+    return mask.filter(ImageFilter.GaussianBlur(6)), left-pad, top-pad
+
+
 def subtitles(image, row, font_path):
     draw = ImageDraw.Draw(image)
     lines = row["text"].splitlines()
@@ -90,13 +101,20 @@ def subtitles(image, row, font_path):
     highlight = row.get("highlight", "")
     if highlight and not any(highlight in line for line in lines):
         raise ValueError(f"Highlight must occur in one caption line: {highlight}")
+    background = row.get("background", "dark")
+    if background not in ("dark", "light", "mixed"):
+        raise ValueError(f"Unknown caption background: {background}")
+    ink, accent, stroke = ("#202824", "#825112", 0) if background == "light" else (WHITE, GOLD, 3)
     y = 1640 if len(lines)==1 else 1580
     for line in lines:
         x = (SIZE[0]-f.getlength(line))/2
-        draw.text((x,y), line, font=f, fill=WHITE, stroke_width=3, stroke_fill="#26221E")
+        if background == "mixed":
+            mask, dx, dy = caption_shadow(line, font_path, f.size)
+            image.paste("#201D1C", (round(x)+dx, y+dy), mask)
+        draw.text((x,y), line, font=f, fill=ink, stroke_width=stroke, stroke_fill="#26221E")
         if highlight in line and highlight:
             pre = line.split(highlight,1)[0]
-            draw.text((x+f.getlength(pre),y), highlight, font=f, fill=GOLD, stroke_width=3, stroke_fill="#26221E")
+            draw.text((x+f.getlength(pre),y), highlight, font=f, fill=accent, stroke_width=stroke, stroke_fill="#26221E")
         y += 78
 
 
@@ -122,6 +140,7 @@ class Project:
         self.duration = self.source.count/FPS
         self.face = self.data["face_roi"]
         self.font = str(self.path(self.data["font"]))
+        self.title_font = str(self.path(self.data.get("title_font", self.data["font"])))
         self.scenes = self.data["scenes"]
         self.items = self.data["materials"]
         self.caps = self.data["captions"]
@@ -188,7 +207,7 @@ class Project:
         frame = self.source.get(n)
         active = next((s for s in self.scenes if s["start"]<=t<s["end"]), None)
         if active is None:
-            canvas = frame.copy()
+            canvas = frame.copy() if frame.size == SIZE else frame.resize(SIZE, LANCZOS)
         else:
             canvas = backdrop(t)
             mode = active["host"]
@@ -199,7 +218,7 @@ class Project:
             for i, line in enumerate(heading):
                 size = 236 if mode=="large" else 124
                 limit = 990 if mode=="large" else (920 if mode=="sticker" else 715)
-                f = fit_font(self.font,line,size,limit)
+                f = fit_font(self.title_font,line,size,limit)
                 x = (1080-f.getlength(line))//2 if mode=="large" else 56
                 y = (288 if len(heading)==1 else 155) if mode=="large" else 112
                 ImageDraw.Draw(canvas).text((x,y+i*144),line,font=f,fill=WHITE if i==0 else GOLD)
