@@ -2,6 +2,7 @@
 import argparse
 import math
 import os
+import random
 import subprocess
 import tempfile
 from pathlib import Path
@@ -93,14 +94,62 @@ def draw_note(layer, texture, progress, index, spec):
     roi[:,:,3]=alpha+roi[:,:,3]*(1-alpha)
 
 
-def write_overlay(output, width, height, fps, duration, ffmpeg):
+def prepare_bundles(path, width):
+    """Prepare pre-multiplied RGBA sprites in far-to-near draw order."""
+    im = Image.open(path).convert("RGBA")
+    low, high = im.getchannel("A").getextrema()
+    if low == 255 or high == 0:
+        raise ValueError("The bundle image needs a visible subject and a transparent background.")
+    im = im.crop(im.getchannel("A").getbbox())
+    texture = np.asarray(im, dtype=np.float32)
+    texture[:, :, :3] *= texture[:, :, 3:4] / 255
+    rng = random.Random(17)
+    bundles = []
+    for amount, small, large in [(12, .08, .13), (13, .14, .20), (10, .23, .30)]:
+        for i in range(amount):
+            w = max(2, round(width * rng.uniform(small, large)))
+            h = max(2, round(w * im.height / im.width))
+            sprite = cv2.resize(texture, (w, h), interpolation=cv2.INTER_AREA)
+            if i % 2:
+                sprite = cv2.flip(sprite, 1)
+            start = .41 * i / amount + rng.uniform(0, .02)
+            bundles.append((sprite, start, rng.uniform(.48, .57), rng.random(),
+                            rng.uniform(-.10, .10), rng.uniform(-48, 48), rng.uniform(-100, 100)))
+    return bundles
+
+
+def draw_bundles(layer, bundles, progress):
+    height, width = layer.shape[:2]
+    for sprite, start, travel, origin, drift, tilt, spin in bundles:
+        u = (progress - start) / travel
+        if not 0 < u < 1:
+            continue
+        h, w = sprite.shape[:2]
+        margin = math.hypot(h, w) / 2 + 1
+        cx = (origin + drift * u) * width
+        cy = -margin + (height + 2 * margin) * (.56 * u + .44 * u * u)
+        x0, x1 = max(0, math.floor(cx-margin)), min(width, math.ceil(cx+margin))
+        y0, y1 = max(0, math.floor(cy-margin)), min(height, math.ceil(cy+margin))
+        if x1 <= x0 or y1 <= y0:
+            continue
+        matrix = cv2.getRotationMatrix2D((w/2, h/2), tilt + spin*u, 1)
+        matrix[:, 2] += (cx-x0-w/2, cy-y0-h/2)
+        pic = cv2.warpAffine(sprite, matrix, (x1-x0, y1-y0))
+        alpha = pic[:, :, 3:4] / 255
+        roi = layer[y0:y1, x0:x1]
+        roi[:, :, :3] = pic[:, :, :3] + roi[:, :, :3] * (1-alpha)
+        roi[:, :, 3:4] = alpha + roi[:, :, 3:4] * (1-alpha)
+
+
+def write_overlay(output, width, height, fps, duration, ffmpeg, bundle=None):
     count=round(fps*duration)
     if min(width,height,fps)<1 or count<3:
         raise ValueError('Choose positive dimensions and fps, and at least three frames.')
     if output.suffix.lower()!='.mov':
         raise ValueError('Use .mov for the RGBA QuickTime Animation layer.')
     output.parent.mkdir(parents=True,exist_ok=True)
-    texture=note_texture()
+    bundles = prepare_bundles(bundle, width) if bundle else []
+    texture = None if bundles else note_texture()
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         part=Path(tmp)/'overlay.mov'
         cmd=[ffmpeg,'-v','error','-f','rawvideo','-pix_fmt','rgba','-s',f'{width}x{height}',
@@ -108,8 +157,12 @@ def write_overlay(output, width, height, fps, duration, ffmpeg):
         with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
             for n in range(count):
                 frame=np.zeros((height,width,4),np.float32)
-                for idx,spec in enumerate(NOTES):
-                    draw_note(frame,texture,n/(count-1),idx,spec)
+                progress = n / (count-1)
+                if bundles:
+                    draw_bundles(frame, bundles, progress)
+                else:
+                    for idx,spec in enumerate(NOTES):
+                        draw_note(frame,texture,progress,idx,spec)
                 a=frame[:,:,3:4]
                 np.divide(frame[:,:,:3],a,out=frame[:,:,:3],where=a>0)
                 frame[:,:,3]*=255
@@ -127,6 +180,7 @@ if __name__=='__main__':
     p.add_argument('--height',type=int,default=1920)
     p.add_argument('--fps',type=int,default=25)
     p.add_argument('--duration',type=float,default=1.36)
+    p.add_argument('--bundle', type=Path, help='Transparent PNG of one strapped bundle for a dense, rigid-body fall')
     p.add_argument('--ffmpeg',default='ffmpeg')
     args=p.parse_args()
     write_overlay(**vars(args))
