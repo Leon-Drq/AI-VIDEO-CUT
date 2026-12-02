@@ -9,7 +9,7 @@
       "display_name": "weizicut · 薇子姐口播精剪",
       "path": "skills/weizicut",
       "entrypoint": "skills/weizicut/SKILL.md",
-      "description": "为单人口播逐句配真实证据与连续实拍，制作真人贴纸、同步圆窗和材质音效。支持标题独立字体、分背景字幕、本地渲染，以及按样片逐镜对标和五轮精修。",
+      "description": "为单人口播优先选取一手现场视频和实际操作录屏，原始文书用于举证。支持竖屏动作取景、真人圆窗、材质音效、分背景字幕、本地渲染及逐镜对标精修。",
       "invoke": "$weizicut"
     },
     {
