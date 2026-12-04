@@ -1,4 +1,4 @@
 interface:
   display_name: "DrqCut"
-  short_description: "中文口播精剪，按动作词配实拍、展示原始证据、修剪气口并复核成片"
-  default_prompt: "用 $drqcut 精剪这条口播，按动作词配动态素材，保留同步真人圆窗和人后大字，剪顺气口，导出正式 MP4 和同步字幕。"
+  short_description: "中文口播精剪，保留完整原声原序，按动作配实拍、展示原始证据并逐句复核"
+  default_prompt: "用 $drqcut 精剪这条口播，保留全部原话、原顺序和原速。真人主镜头保留实景，按口播配动态素材和字幕，导出完整 MP4 与同步 SRT。"
