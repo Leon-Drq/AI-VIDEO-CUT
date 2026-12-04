@@ -42,6 +42,10 @@ def main():
     p.add_argument('--crop', required=True, help='Source x,y,square-size in pixels')
     p.add_argument('--ranges', required=True, help='Seconds, e.g. 1.2-3.4,5.0-8.0')
     p.add_argument('--corner', choices=('tr', 'br'), default='tr')
+    p.add_argument('--diameter-ratio', type=float, default=252/1080,
+                   help='Circle diameter as a fraction of the canvas width (default: 252/1080)')
+    p.add_argument('--center', nargs=2, type=float, metavar=('X', 'Y'),
+                   help='Measured center as fractions of canvas width and height; overrides --corner')
     p.add_argument('--ffmpeg', default='ffmpeg')
     p.add_argument('--ffprobe')
     a = p.parse_args()
@@ -57,10 +61,22 @@ def main():
     if min(x,y) < 0 or size < 2 or x+size > sw or y+size > sh:
         p.error('Face crop extends beyond the presenter image')
     enable = interval_filter(a.ranges, min(base_duration, speaker_duration))
-    diameter = max(8, 2*round(bw*202/1080/2))
-    right = round(bw*58/1080)
-    vert = round(bh*(.05625 if a.corner == 'tr' else .17))
-    py = vert if a.corner == 'tr' else bh-vert-diameter
+    if not (0 < a.diameter_ratio <= 1):
+        p.error('--diameter-ratio must be greater than zero and at most one')
+    diameter = max(2, 2*round(bw*a.diameter_ratio/2))
+    if diameter > min(bw, bh):
+        p.error('Circle diameter exceeds canvas dimensions')
+    if a.center is None:
+        px = max(0, min(bw-diameter, round(bw*871/1080-diameter/2)))
+        center_y = bh*380/1920 if a.corner == 'tr' else bh*.83-diameter/2
+        py = max(0, min(bh-diameter, round(center_y-diameter/2)))
+    else:
+        cx, cy = a.center
+        if not (0 <= cx <= 1 and 0 <= cy <= 1):
+            p.error('--center values must be fractions in [0, 1]')
+        px, py = round(bw*cx-diameter/2), round(bh*cy-diameter/2)
+        if not (0 <= px <= bw-diameter and 0 <= py <= bh-diameter):
+            p.error('Measured circle extends beyond the canvas')
     # Match time zero on the two prepared video tracks. The base supplies all audio.
     with tempfile.TemporaryDirectory() as tmp:
         mask = Image.new('L', (diameter*3, diameter*3))
@@ -70,7 +86,7 @@ def main():
         graph = (f'[1:v:0]setpts=PTS-STARTPTS,crop={size}:{size}:{x}:{y}:exact=1,'
                  f'scale={diameter}:{diameter},setsar=1,format=rgb24[head];'
                  '[2:v:0]format=gray[mask];[head][mask]alphamerge[round];'
-                 f"[0:v:0]setpts=PTS-STARTPTS[main];[main][round]overlay=x={bw-right-diameter}:"
+                 f"[0:v:0]setpts=PTS-STARTPTS[main];[main][round]overlay=x={px}:"
                  f"y={py}:eof_action=pass:enable='{enable}'[out]")
         cmd = [encoder, '-hide_banner','-v','error','-n','-i',str(a.base),'-i',str(a.presenter),
                '-i',str(alpha),'-filter_complex',graph,'-map','[out]','-map','0:a:0?',

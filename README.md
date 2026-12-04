@@ -7,7 +7,7 @@
 | 技能 | 用途 | 入口 |
 | --- | --- | --- |
 | **weizicut** · `$weizicut` | 薇子姐式单人口播。按动作取一手实拍、产品实录和文书原件，带同步真人圆窗与深浅场景字幕。含本地渲染、[实拍选段与手机复看](skills/weizicut/references/polish.md#实拍优先的选段与手机复看)及逐镜对标，核对竖屏中的操作手、工具和结果 | [SKILL.md](skills/weizicut/SKILL.md) |
-| **fincut** · `$fincut` | 中文财经竖屏口播精剪。睁眼推近开场，按币种制作散钞翻落与材质拟音。用现场动作和原件解释业务，按参考片校准同步圆窗，导出同段小样复看后返修。对白用白金宋体，提醒句双行强调。素材制作说明归镜头表，正常速度实播验收 | [SKILL.md](skills/fincut/SKILL.md) |
+| **fincut** · `$fincut` | 中文财经竖屏口播精剪。睁眼推近开场，按币种制作散钞翻落与材质拟音。用现场动作和原件解释业务，圆窗默认占画宽 23.3%，纸质原件按动作进场并配轻纸声，导出同段小样复看后返修。对白用白金宋体，提醒句双行强调。素材制作说明归镜头表，正常速度实播验收 | [SKILL.md](skills/fincut/SKILL.md) |
 | **SoloLoopCut** · `$sololoopcut` | 活动、社群与访谈精剪：橙白大字、衬线身份字、章节进度、原版 Logo、现场原声与原创配乐，含 HDR 转色与单次视频有损输出 | [SKILL.md](skills/sololoopcut/SKILL.md) |
 | **DrqCut** · `$drqcut` | 从中文口播原片到正式 MP4 和字幕。默认[逐句保留完整口播](skills/drqcut/references/production.md#完整口播验收)，保持原声、原序和原速。按用户要求修气口和[专名连读](skills/drqcut/references/production.md#专名连读)，按动作配实拍，按[开场比喻与全片配画复核](skills/drqcut/references/evidence-motion.md#开场比喻与全片配画复核)编排接触与结果，对比全片有效配画时间和独立素材量，从文章缩略图追到[游戏和产品的清晰实录](skills/drqcut/references/evidence-motion.md#从文章缩略图找到清晰实录)，以[全屏铺纸与拟音](skills/drqcut/references/evidence-motion.md#原文全屏铺纸)展现文章原句。配合[完整作者肖像](skills/drqcut/references/presenter-typography.md#作者肖像的取景与移位)、同步真人圆窗与[全片同级主标题联查](skills/drqcut/references/presenter-typography.md#全片同级标题联查)，从最终 MP4 逐条抽帧核验。[导出前逐栏检查](skills/drqcut/references/production.md#分栏素材与单帧闪切)可逐帧发现混入相邻镜头的画面。[人物指代与项目原页](skills/drqcut/references/evidence-motion.md#人物指代与项目原页)按人物称呼展示经核实的肖像、从真实网页拆层做 2.5D 运镜；[竖屏素材取景](skills/drqcut/references/evidence-motion.md#竖屏素材怎样铺满)按主体和动作铺屏 | [SKILL.md](skills/drqcut/SKILL.md) |
 | `qshu-video-edit` · Q叔口播视频剪辑 | 基于已确认的冷科长式方法：前3秒案例与真人同屏、无底框粗白大字和人物遮挡、大幅完整案例、姜黄色高亮、自然背景，保留原声与已确认速度 | [SKILL.md](skills/qshu-video-edit/SKILL.md) |
