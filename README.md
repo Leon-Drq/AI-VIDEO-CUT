@@ -16,7 +16,7 @@
 
 机器可读索引见 [catalog.json](catalog.json)。
 
-DrqCut 可按[同句逐帧对剪](skills/drqcut/references/reference-cut.md)重建指定参考片的开场合成、论文局部放大、连续叠页和结尾多格回收，用实际导出复查声音与动作落点。
+DrqCut 可按[同句逐帧对剪](skills/drqcut/references/reference-cut.md)重建指定参考片的开场合成、论文局部放大、连续叠页和结尾多格回收，用实际导出复查声音与动作落点。[卡片、字级与场景声音](skills/drqcut/references/depth-cards-and-sound.md)附分层卡片和逐帧拟音工具，统一无衬线编辑字，并在手机尺寸和单声道复验。
 
 DrqCut 在趋势词重音上落下箭头，引用社交帖时核对原帖头像与账号，用按原理绘制的图解解释技术名词。见[趋势动作与原理配画](skills/drqcut/references/evidence-motion.md#趋势动作与原理配画)和[发言人的肖像与原帖](skills/drqcut/references/evidence-motion.md#发言人的肖像与原帖)。
 
