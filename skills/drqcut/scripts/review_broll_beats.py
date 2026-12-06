@@ -40,7 +40,7 @@ def subtitles(path):
 
 def write_plan(cues, path):
     with path.open("x", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=COLUMNS + ("source_excerpt", "cut_on", "shot_sequence", "cut_away_when"))
+        writer = csv.DictWriter(f, fieldnames=COLUMNS + ("source_excerpt", "cut_on", "shot_sequence", "cut_away_when", "source_quality"))
         writer.writeheader()
         for cue, (_, _, text) in cues.items():
             writer.writerow({"cue": cue, "text": text})
