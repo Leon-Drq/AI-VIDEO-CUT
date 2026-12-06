@@ -1,0 +1,62 @@
+{
+  "duration": 12,
+  "fps": 25,
+  "claims": [
+    {
+      "name": "全店退款",
+      "start": 2,
+      "end": 4,
+      "scope": {
+        "subject": "整店",
+        "measure": "退款金额",
+        "period": "上月",
+        "value": "2万元"
+      }
+    },
+    {
+      "name": "单品退款",
+      "start": 4,
+      "end": 6,
+      "scope": {
+        "subject": "A款",
+        "measure": "退款金额",
+        "period": "上月",
+        "value": "300元"
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "name": "店铺月结单",
+      "start": 2,
+      "end": 4,
+      "scope": {
+        "subject": "整店",
+        "measure": "退款金额",
+        "period": "上月",
+        "value": "2万元"
+      },
+      "source": "虚构样例／月结概览／退款行"
+    },
+    {
+      "name": "单品退款明细",
+      "start": 4,
+      "end": 6,
+      "scope": {
+        "subject": "A款",
+        "measure": "退款金额",
+        "period": "上月",
+        "value": "300元"
+      },
+      "source": "虚构样例／A款退货明细／退款金额"
+    }
+  ],
+  "reveals": [
+    {
+      "name": "揭出单品金额",
+      "anchor": 4.02,
+      "visible": 4.04,
+      "tolerance_frames": 1
+    }
+  ]
+}
