@@ -97,9 +97,12 @@ def render(plan_file, output, ffmpeg):
     if any(not isinstance(s.get("move_frames", 12), int) or s.get("move_frames", 12) < 1 for s in specs):
         raise ValueError("move_frames must be a positive integer")
     plates = [load_card(plan_file.parent, s) for s in specs]
-    background = Image.new("RGB", (width, height), plan.get("background", "#192239"))
-    if "background_image" in plan:
-        with Image.open(plan_file.parent / plan["background_image"]) as file:
+    if "background" in plan and "background_image" not in plan:
+        background = Image.new("RGB", (width, height), plan["background"])
+    else:
+        background_file = (plan_file.parent / plan["background_image"] if "background_image" in plan
+                           else Path(__file__).resolve().parents[1] / "assets" / "graphite.png")
+        with Image.open(background_file) as file:
             background = ImageOps.fit(ImageOps.exif_transpose(file).convert("RGB"), (width, height), Image.Resampling.LANCZOS)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as directory:

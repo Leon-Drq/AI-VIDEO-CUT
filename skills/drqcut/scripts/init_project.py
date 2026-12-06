@@ -38,14 +38,19 @@ def main():
             raise ValueError('Invalid duration, fps or dimensions')
     except (OSError, subprocess.CalledProcessError, ValueError, KeyError, StopIteration, ZeroDivisionError) as exc:
         ap.error(f'Cannot probe source: {exc}')
+    plate = Path(__file__).resolve().parents[1] / 'assets' / 'graphite.png'
+    if not plate.is_file():
+        ap.error('Missing bundled assets/graphite.png; reinstall the complete skill')
     root = args.out.resolve()
     root.mkdir(parents=True, exist_ok=False)
     for name in ['analysis', 'assets/broll', 'assets/generated', 'renders', 'verify']:
         (root / name).mkdir(parents=True)
+    background = 'assets/graphite.png'
+    shutil.copyfile(plate, root / background)
     def write(name, value):
         (root / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     write('analysis/source-probe.json', metadata)
-    write('project.json', {'source': str(source), 'duration': duration, 'fps': fps, 'width': width, 'height': height, 'audio_policy': 'preserve unless explicitly changed', 'caption_languages': [], 'status': 'draft', 'source_preserved': True})
+    write('project.json', {'source': str(source), 'duration': duration, 'fps': fps, 'width': width, 'height': height, 'audio_policy': 'preserve unless explicitly changed', 'caption_languages': [], 'status': 'draft', 'source_preserved': True, 'evidence_background': background})
     write('shot-map.json', {'duration': duration, 'fps': fps, 'items': []})
     write('assets/sources.json', {'sources': []})
     print(str(root))
