@@ -18,6 +18,7 @@ def main():
     ap.add_argument('--width', type=int)
     ap.add_argument('--height', type=int)
     ap.add_argument('--fps', type=float)
+    ap.add_argument('--reference', type=Path, help='Named style reference for shot and motion comparison')
     ap.add_argument('--srt', type=Path, help='Create a cue-by-cue sourcing plan from final subtitles')
     args = ap.parse_args()
     source = args.source.resolve()
@@ -45,6 +46,17 @@ def main():
         cues = subtitles(args.srt) if args.srt else None
     except (OSError, ValueError) as exc:
         ap.error(f'Cannot read subtitles: {exc}')
+    reference = args.reference.resolve() if args.reference else None
+    if reference:
+        try:
+            result = subprocess.run([args.ffprobe, '-v', 'error', '-select_streams', 'v:0',
+                '-show_streams', '-show_format', '-of', 'json', str(reference)],
+                capture_output=True, text=True, encoding='utf8', errors='replace', check=True)
+            reference_probe = json.loads(result.stdout)
+            if not reference_probe.get('streams'):
+                raise ValueError('Missing video stream')
+        except (OSError, subprocess.CalledProcessError, ValueError) as exc:
+            ap.error(f'Cannot probe reference: {exc}')
     plate = Path(__file__).resolve().parents[1] / 'assets' / 'graphite.png'
     if not plate.is_file():
         ap.error('Missing bundled assets/graphite.png; reinstall the complete skill')
@@ -57,7 +69,13 @@ def main():
     def write(name, value):
         (root / name).write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     write('analysis/source-probe.json', metadata)
-    write('project.json', {'source': str(source), 'duration': duration, 'fps': fps, 'width': width, 'height': height, 'audio_policy': 'preserve unless explicitly changed', 'caption_languages': [], 'status': 'draft', 'source_preserved': True, 'evidence_background': background})
+    project = {'source': str(source), 'duration': duration, 'fps': fps, 'width': width, 'height': height, 'audio_policy': 'preserve unless explicitly changed', 'caption_languages': [], 'status': 'draft', 'source_preserved': True, 'evidence_background': background}
+    if reference:
+        project['reference'] = str(reference)
+        write('analysis/reference-probe.json', reference_probe)
+        (root / 'analysis/reference-beats.csv').write_text(
+            'label,reference_seconds,previous_seconds,edit_seconds,duration\n', encoding='utf8')
+    write('project.json', project)
     write('shot-map.json', {'duration': duration, 'fps': fps, 'items': []})
     write('assets/sources.json', {'sources': []})
     (root / 'analysis/usage.csv').write_text(
