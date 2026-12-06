@@ -9,6 +9,8 @@ python scripts/init_project.py source.mp4 --out edit-v1 --ffprobe ffprobe --widt
 python scripts/audit_timeline.py edit-v1/shot-map.json --out edit-v1/verify/timeline-audit.json
 ```
 
+已有定稿 SRT 时给第一条命令附加 `--srt final.srt`，工程会生成逐句备料表。没出字幕也能先建工程，待时间轴确认后再按[首轮备料与逐句验收](first-cut-density.md)生成。新工程中的 `analysis/usage.csv` 和 `analysis/scenes.csv` 可直接填入实际用料和成片段落。
+
 第一条命令读取元数据并建立新目录，把随技能安装的石墨黑纹理复制到工程的 `assets/graphite.png`。`project.json` 的 `evidence_background` 记录相对路径，供本期资料页与样机镜头使用。默认沿用原片的完整时长和对白时间轴。用户已指定对白改动时，按批准范围更新时长和帧率映射。第二条命令在填入实际分镜后执行。以下是一段示例，数值均为**最终时间轴**秒数。
 
 ```json

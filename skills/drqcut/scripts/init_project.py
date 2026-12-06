@@ -5,6 +5,8 @@ import math
 import shutil
 import subprocess
 from fractions import Fraction
+
+from review_broll_beats import subtitles, write_plan
 from pathlib import Path
 
 
@@ -16,6 +18,7 @@ def main():
     ap.add_argument('--width', type=int)
     ap.add_argument('--height', type=int)
     ap.add_argument('--fps', type=float)
+    ap.add_argument('--srt', type=Path, help='Create a cue-by-cue sourcing plan from final subtitles')
     args = ap.parse_args()
     source = args.source.resolve()
     if not source.is_file():
@@ -38,6 +41,10 @@ def main():
             raise ValueError('Invalid duration, fps or dimensions')
     except (OSError, subprocess.CalledProcessError, ValueError, KeyError, StopIteration, ZeroDivisionError) as exc:
         ap.error(f'Cannot probe source: {exc}')
+    try:
+        cues = subtitles(args.srt) if args.srt else None
+    except (OSError, ValueError) as exc:
+        ap.error(f'Cannot read subtitles: {exc}')
     plate = Path(__file__).resolve().parents[1] / 'assets' / 'graphite.png'
     if not plate.is_file():
         ap.error('Missing bundled assets/graphite.png; reinstall the complete skill')
@@ -53,6 +60,11 @@ def main():
     write('project.json', {'source': str(source), 'duration': duration, 'fps': fps, 'width': width, 'height': height, 'audio_policy': 'preserve unless explicitly changed', 'caption_languages': [], 'status': 'draft', 'source_preserved': True, 'evidence_background': background})
     write('shot-map.json', {'duration': duration, 'fps': fps, 'items': []})
     write('assets/sources.json', {'sources': []})
+    (root / 'analysis/usage.csv').write_text(
+        'asset_id,kind,in_frame,out_frame,motion_out_frame\n', encoding='utf8')
+    (root / 'analysis/scenes.csv').write_text('section,in_frame,out_frame\n', encoding='utf8')
+    if cues is not None:
+        write_plan(cues, root / 'analysis/beats.csv')
     print(str(root))
 
 
