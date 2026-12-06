@@ -67,6 +67,8 @@ python scripts/audit_timeline.py edit-v1/shot-map.json --out edit-v1/verify/time
 {"shot2.lower":{"asset":"demo-reel","output":[100,104],"source":[20,24]}}
 ```
 
+需要正向连续动作时，可在指定栏的计划项加入 `"forward": true`。若已核实该段取整会将单个源帧最多用两次，可另设 `"max_hold_frames": 2`。缺省时沿用原有源段边界检查。实际素材状态与结果归属另按[对白与证据镜头的验收](evidence-review.md)复核。
+
 对应的取帧记录中，start 是本次出场的第一个输出帧，reads 每项对应一个连续输出帧。以下示例的第三个输出帧混合两个源帧。
 
 ```json

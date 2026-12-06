@@ -31,6 +31,12 @@ def audit(plan, trace):
             raise ValueError(f"{key}: use nonempty half-open frame intervals")
         start, end = clip["output"]
         first, stop = clip["source"]
+        forward = clip.get("forward", False)
+        hold_limit = clip.get("max_hold_frames")
+        if type(forward) is not bool:
+            raise ValueError(f"{key}: forward must be true or false")
+        if hold_limit is not None and (not is_frame(hold_limit) or hold_limit == 0):
+            raise ValueError(f"{key}: max_hold_frames must be a positive integer")
         actual = trace.get(key)
         if not isinstance(actual, dict) or actual.get("asset") != asset:
             errors.append(f"{key}: missing trace or unexpected source asset")
@@ -44,11 +50,26 @@ def audit(plan, trace):
             continue
         examples = []
         count = 0
+        previous = None
+        hold_count = 0
+        first_reversal = None
+        first_long_hold = None
         for frame, read in enumerate(reads, start):
             contributors = read if isinstance(read, list) else [read]
             if not contributors or any(not is_frame(n) for n in contributors):
                 raise ValueError(f"{key}: invalid source frame(s) at output frame {frame}")
             checked += 1
+            bounds = (min(contributors), max(contributors))
+            if forward and previous and first_reversal is None:
+                if bounds[0] < previous[0] or bounds[1] < previous[1]:
+                    first_reversal = frame
+            if bounds[0] == bounds[1]:
+                hold_count = hold_count + 1 if bounds == previous else 1
+            else:
+                hold_count = 0
+            if hold_limit and hold_count > hold_limit and first_long_hold is None:
+                first_long_hold = frame
+            previous = bounds
             if any(n < first or n >= stop for n in contributors):
                 count += 1
                 if len(examples) < 8:
@@ -56,6 +77,10 @@ def audit(plan, trace):
         if count:
             bad_frames += count
             errors.append(f"{key}: {count} outside [{first}, {stop}): " + ", ".join(examples))
+        if first_reversal is not None:
+            errors.append(f"{key}: source order reverses at output {first_reversal}")
+        if first_long_hold is not None:
+            errors.append(f"{key}: single source frame held beyond {hold_limit} frames at output {first_long_hold}")
     return {"verdict": "FAIL" if errors else "PASS", "clips_planned": len(plan),
             "clip_frames_checked": checked, "clip_frames_outside": bad_frames, "errors": errors}
 
